@@ -1,4 +1,4 @@
-import { Component, computed, Input, signal, input } from '@angular/core';
+import { Component, computed, EventEmitter, Input, Output } from '@angular/core';
 import { DUMMY_USERS } from '../dummy-user';
 
 
@@ -14,6 +14,8 @@ const radmonUserIndex = Math.floor(Math.random() * DUMMY_USERS.length)
 export class UserComponent {
   @Input({required:true}) avatar!: string
   @Input({required: true}) name!: string
+  @Input({required: true}) id!: string;
+  @Output() select = new EventEmitter();
   // avatar = input.required<string>()
   // name = input.required<string>()
 
@@ -28,6 +30,7 @@ get imagePath(){
 onSelectUser(){
 //   const radmonUserIndex = Math.floor(Math.random() * DUMMY_USERS.length)
 //  this.selectedUser.set(DUMMY_USERS[radmonUserIndex])
+  this.select.emit(this.id);
 }
 
 
