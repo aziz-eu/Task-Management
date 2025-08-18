@@ -8,6 +8,9 @@
     }
   </ul>
   @if (selectedUser) {
-  <app-tasks [name]="selectedUser.name ? selectedUser.name : ''"></app-tasks>
+  <app-tasks
+    [userId]="selectedUser.id"
+    [name]="selectedUser.name ? selectedUser.name : ''"
+  ></app-tasks>
   }
 </main>
