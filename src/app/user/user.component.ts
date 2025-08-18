@@ -1,5 +1,6 @@
 import { Component, computed, EventEmitter, Input, Output, output, input } from '@angular/core';
 import { DUMMY_USERS } from '../dummy-user';
+import { User } from './user.model';
 
 // type User = {
 //     id: string;
@@ -7,11 +8,7 @@ import { DUMMY_USERS } from '../dummy-user';
 //     name: string
 // }
 
-interface User{
-    id: string;
-    avatar: string,
-    name: string
-}
+
 
 
 const radmonUserIndex = Math.floor(Math.random() * DUMMY_USERS.length)
@@ -28,6 +25,7 @@ export class UserComponent {
   // @Input({required: true}) name!: string
   // @Input({required: true}) id!: string;
   @Input({required: true}) user!: User
+  @Input({required: true}) selected!: boolean
   @Output() select = new EventEmitter<string>();
 
   // alternvative way to input and output declator
