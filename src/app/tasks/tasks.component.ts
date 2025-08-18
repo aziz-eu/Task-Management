@@ -42,4 +42,10 @@ tasks = [
     return this.tasks.filter(task=> task.userId === this.userId)
   }
 
+  onCompleted(taskId: string){
+
+    this.tasks = this.tasks.filter(task => task.id !== taskId)
+
+  }
+
 }
