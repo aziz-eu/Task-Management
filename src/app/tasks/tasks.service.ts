@@ -29,6 +29,13 @@ tasks = [
   },
 ]
 
+constructor(){
+  const tasks = localStorage.getItem('tasks')
+  if(tasks){
+    this.tasks = JSON.parse(tasks);
+  }
+}
+
 getTaskByUserId(userId: string){
     return this.tasks.filter(task=> task.userId === userId)
 }
@@ -41,10 +48,16 @@ addNewTask(task : AddTask, userId: string){
     summary: task.summary,
     dueDate: task.dueDate
     })
+    this.saveTask()
 }
 
 deleteTask(taskId: string){
     this.tasks =  this.tasks.filter(task => task.id !== taskId)
+    this.saveTask()
+}
+
+private saveTask(){
+  localStorage.setItem('tasks', JSON.stringify(this.tasks))
 }
 
 

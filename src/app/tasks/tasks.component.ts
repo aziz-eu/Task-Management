@@ -42,10 +42,6 @@ export class TasksComponent {
   onCancelTask(){
     this.isAddingTask = false
   }
-  onAddTask(task : AddTask){
-      this.tasksService.addNewTask(task, this.userId)  
-       this.isAddingTask = false
 
-  }
 
 }

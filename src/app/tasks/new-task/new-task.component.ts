@@ -1,6 +1,7 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AddTask } from '../task/task.model';
+import { TasksService } from '../tasks.service';
 
 @Component({
   selector: 'app-new-task',
@@ -11,7 +12,9 @@ import { AddTask } from '../task/task.model';
 })
 export class NewTaskComponent {
   @Output() cancel = new EventEmitter<void>();
-  @Output() add = new EventEmitter<AddTask>()
+  @Input({required:true}) userId!: string
+  
+  private taskService = inject(TasksService)
   enteredTitle = "";
   enteredSummary = "";
   enterDate = "";
@@ -21,12 +24,12 @@ export class NewTaskComponent {
   }
 
   onSubmit(){
-    this.add.emit({
+    this.taskService.addNewTask({
       title: this.enteredTitle,
       summary: this.enteredSummary,
       dueDate: this.enterDate
-    })
-
+    }, this.userId)
+  this.cancel.emit();
   }
 
 }
