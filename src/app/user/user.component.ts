@@ -1,6 +1,7 @@
 import { Component, computed, EventEmitter, Input, Output, output, input } from '@angular/core';
 import { DUMMY_USERS } from '../dummy-user';
 import { User } from './user.model';
+import {CardComponent} from '../shared/card/card.component'
 
 // type User = {
 //     id: string;
@@ -16,7 +17,7 @@ const radmonUserIndex = Math.floor(Math.random() * DUMMY_USERS.length)
 @Component({
   selector: 'app-user',
   standalone: true,
-  imports: [],
+  imports: [CardComponent],
   templateUrl: './user.component.html',
   styleUrl: './user.component.css'
 })
